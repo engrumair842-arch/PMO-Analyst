@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMO Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0B1F3A; --blue: #1A4B8C; --mid: #2E75B6;
+    --accent: #00C2CB; --light: #F0F6FF; --white: #FFFFFF;
+    --gray: #6B7A90; --border: #D0DFF0;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: #EBF2FA; color: #1A2A3A; min-height: 100vh; padding: 40px 20px; }
+  .page { max-width: 860px; margin: 0 auto; animation: fadeUp .6s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .header { background: var(--navy); border-radius: 16px 16px 0 0; padding: 44px 48px 36px; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(0,194,203,.18) 0%, transparent 70%); }
+  .header::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--mid)); }
+  .tag { display: inline-block; background: rgba(0,194,203,.15); color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(0,194,203,.3); margin-bottom: 16px; }
+  .job-title { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 900; color: var(--white); line-height: 1.15; }
+  .meta-bar { background: var(--blue); padding: 18px 48px; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .meta-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: rgba(255,255,255,.75); }
+  .meta-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .meta-item strong { color: var(--white); font-weight: 500; }
+  .body { background: var(--white); padding: 44px 48px; display: grid; gap: 36px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .summary-text { font-size: 15px; line-height: 1.8; color: #2A3A4A; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .info-card { background: var(--light); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; }
+  .info-card .label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+  .info-card .value { font-size: 14px; font-weight: 500; color: var(--navy); line-height: 1.5; }
+  .resp-group { margin-bottom: 24px; }
+  .resp-group:last-child { margin-bottom: 0; }
+  .group-title { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); background: var(--light); border-left: 3px solid var(--accent); padding: 7px 12px; border-radius: 0 6px 6px 0; margin-bottom: 12px; }
+  .resp-list, .qual-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .resp-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.65; color: #2A3A4A; }
+  .resp-list li::before { content: ''; width: 7px; height: 7px; min-width: 7px; border-radius: 2px; background: var(--accent); margin-top: 7px; }
+  .qual-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.65; color: #2A3A4A; }
+  .qual-list li::before { content: '✓'; color: var(--mid); font-weight: 700; font-size: 13px; margin-top: 2px; min-width: 16px; }
+  .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-pill { background: var(--light); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 500; color: var(--blue); transition: background .2s, border-color .2s; cursor: default; }
+  .skill-pill:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
+  .footer { background: var(--navy); border-radius: 0 0 16px 16px; padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; }
+  .footer .f-left, .footer .f-right { font-size: 12px; color: rgba(255,255,255,.45); }
+  .footer strong { color: rgba(255,255,255,.75); }
+  @media (max-width: 600px) { .header, .body, .meta-bar, .footer { padding-left: 24px; padding-right: 24px; } .job-title { font-size: 26px; } .info-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="tag">Reporting &amp; Performance Analytics</div>
+    <h1 class="job-title">PMO Analyst</h1>
+  </div>
+
+  <div class="meta-bar">
+    <div class="meta-item"><span class="dot"></span><strong>Department:</strong>&nbsp; PMO – Reporting &amp; Performance Analytics</div>
+    <div class="meta-item"><span class="dot"></span><strong>Employment:</strong>&nbsp; Full-Time</div>
+    <div class="meta-item"><span class="dot"></span><strong>Experience:</strong>&nbsp; 3+ Years</div>
+    <div class="meta-item"><span class="dot"></span><strong>Certifications:</strong>&nbsp; CAPM or PMP Preferred · Power BI Proficiency Required</div>
+  </div>
+
+  <div class="body">
+
+    <div>
+      <div class="section-label">Position Summary</div>
+      <p class="summary-text">
+        The PMO Analyst is a data-focused enablement role within the organization's hyperscale PMO, responsible for collecting, consolidating, analyzing, and presenting project and portfolio performance data that enables informed decision-making across the organization's hyperscale fiber delivery operations. Reporting to the VP of Program Management and working in close support of the Portfolio Manager, Governance Manager, and PMO Compliance Manager, this role serves as the analytical and reporting backbone of the hyperscale PMO — gathering raw performance data from Program Managers and project controls teams, transforming it into meaningful insights, and delivering clear, actionable dashboards, KPI reports, and trend analyses that keep the organization's leadership, program teams, and hyperscale clients accurately informed on portfolio health. The PMO Analyst does not manage programs or enforce compliance — instead, this role ensures the entire PMO operates with the data visibility and analytical intelligence it needs to detect problems early, celebrate delivery success, and make better decisions across the organization's growing hyperscale data center portfolio.
+      </p>
+    </div>
+
+    <div>
+      <div class="section-label">Position Details</div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="label">Location</div>
+          <div class="value">Corporate HQ / Hybrid</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Certifications Required</div>
+          <div class="value">CAPM or PMP Preferred · Microsoft Power BI Proficiency Required</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Minimum Experience</div>
+          <div class="value">3+ years PMO, Project Controls, or Data Analysis · Construction or Infrastructure Preferred</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Education</div>
+          <div class="value">Bachelor's in Business Administration, Information Systems, or Data Analytics · Project Management or Computer Science Accepted · Master's Preferred</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Key Responsibilities</div>
+
+      <div class="resp-group">
+        <div class="group-title">Portfolio Data Collection &amp; Consolidation</div>
+        <ul class="resp-list">
+          <li>Own the PMO's portfolio data collection process — developing and maintaining a structured weekly data collection cadence that gathers schedule performance, cost performance, milestone status, risk exposure, resource utilization, and quality metrics from all active hyperscale fiber programs in a consistent, standardized format</li>
+          <li>Coordinate with Program Managers, Project Managers, Project Controls Analysts, and Primavera P6 Schedulers to collect, validate, and reconcile raw performance data submissions — identifying incomplete, inconsistent, or anomalous data entries and resolving discrepancies with the responsible program team before incorporating data into PMO reporting outputs</li>
+          <li>Maintain the organization's central PMO data repository — organizing all portfolio performance data in a structured, version-controlled database that provides a single source of truth for schedule, cost, risk, resource, and quality metrics across all active and recently completed hyperscale programs</li>
+          <li>Develop and maintain standardized data collection templates and submission forms for Program Managers and Project Coordinators — ensuring all data submitted to the PMO is captured in a consistent format that enables direct loading into the organization's reporting and analytics tools without manual reformatting</li>
+          <li>Track data submission compliance across all programs — monitoring whether Program Managers and Project Coordinators submit required weekly and monthly data updates on time, flagging late or missing submissions to the Portfolio Manager, and reporting submission compliance rates as part of the PMO's governance performance metrics</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">PMO Dashboard Development &amp; Maintenance</div>
+        <ul class="resp-list">
+          <li>Design, build, and maintain the organization's hyperscale PMO performance dashboards in Microsoft Power BI — creating interactive, visually clear, and data-accurate dashboards that provide the VP of Program Management, Program Directors, and Portfolio Manager with real-time visibility into portfolio-wide schedule performance, cost performance, milestone achievement, risk exposure, and resource utilization across all active hyperscale programs</li>
+          <li>Develop program-level dashboards for individual Program Managers — providing each Program Manager with a tailored view of their program's current schedule status, cost variance, open risks, milestone forecast, and resource loading, formatted to the organization's reporting standards and updated on the agreed weekly data refresh cycle</li>
+          <li>Build and maintain client-facing reporting dashboards where required by hyperscale client contractual reporting obligations — ensuring all client dashboard outputs are accurate, professionally formatted, and aligned with client-specified reporting requirements before submission by the Program Manager</li>
+          <li>Continuously improve the organization's PMO dashboard suite — incorporating feedback from program teams, Portfolio Manager, and senior leadership to refine visualizations, add new performance dimensions, and ensure all dashboards remain relevant, accurate, and user-friendly as the hyperscale portfolio grows</li>
+          <li>Maintain dashboard data connections and automated refresh workflows — ensuring Power BI dashboards are connected to current data sources, refresh schedules are functioning correctly, and any data connection failures are identified and resolved promptly to prevent stale reporting</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">KPI Reporting &amp; Performance Analysis</div>
+        <ul class="resp-list">
+          <li>Develop, maintain, and distribute the organization's weekly and monthly PMO KPI reports — producing structured performance reports that aggregate schedule performance index (SPI), cost performance index (CPI), milestone adherence rates, risk register currency, change order volume, on-time reporting compliance, and quality defect rates across all active hyperscale programs in a clear, executive-ready format</li>
+          <li>Perform portfolio-level performance trend analysis — analyzing week-over-week and month-over-month KPI trends across the hyperscale portfolio to identify programs with improving or deteriorating performance trajectories, and presenting trend insights to the Portfolio Manager and VP of Program Management with supporting data visualizations</li>
+          <li>Conduct root cause analysis on portfolio KPI deviations — investigating the underlying drivers of schedule slippage, cost variance, milestone delays, and risk register gaps identified through KPI monitoring, and presenting findings with recommended corrective focus areas to the Portfolio Manager for escalation to the relevant Program Manager</li>
+          <li>Produce milestone achievement reports — tracking planned vs. actual milestone completion dates across all active programs, calculating milestone slip rates by program and portfolio, and flagging patterns of milestone variance that suggest systemic scheduling or resource challenges requiring PMO-level attention</li>
+          <li>Support the development of the organization's PMO performance scorecard — defining KPI benchmarks, performance thresholds, and scoring rubrics in coordination with the Portfolio Manager and Governance Manager, and maintaining the scorecard as a standing monthly deliverable for review by the VP of Program Management</li>
+          <li>Produce ad hoc performance analysis reports as requested by the VP of Program Management, Program Directors, or Portfolio Manager — responding to analytical requests with accurate, well-structured data analysis and clear findings within the agreed turnaround timeframe</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Portfolio Reporting &amp; Executive Briefing Support</div>
+        <ul class="resp-list">
+          <li>Compile, format, and distribute the organization's monthly portfolio performance report — aggregating program-level schedule, cost, risk, milestone, and quality data into a consolidated portfolio summary with supporting trend charts, variance narratives, and exception flags, formatted for review by the VP of Program Management and senior leadership</li>
+          <li>Prepare data packages and performance exhibits for executive-level client briefings, senior management reviews, and quarterly portfolio performance meetings — ensuring all data presented is accurate, current, and clearly visualized to support confident decision-making by senior leaders and client executives</li>
+          <li>Support the Portfolio Manager in preparing portfolio-level capacity planning reports — assembling resource utilization data, demand forecasting inputs, and allocation summaries from across the portfolio to support workforce planning and hiring decisions aligned to the hyperscale delivery pipeline</li>
+          <li>Maintain the organization's portfolio-level risk dashboard — consolidating risk register data from all active programs, tracking risk volume trends, escalation rates, and mitigation completion rates across the portfolio, and providing a regular risk summary to the Portfolio Manager and PMO Compliance Manager</li>
+          <li>Support the Governance Manager and PMO Compliance Manager with data analysis and reporting for governance compliance tracking — assembling data submission compliance rates, template usage rates, corrective action resolution metrics, and stage-gate completion data for inclusion in compliance performance reports</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Lessons Learned &amp; Continuous Improvement Analytics</div>
+        <ul class="resp-list">
+          <li>Maintain and analyze the organization's portfolio-wide lessons learned database — organizing lessons learned submissions from all completed and active hyperscale programs by category, delivery phase, and recurrence frequency, and producing regular lessons learned trend reports that identify the most impactful delivery insights for incorporation into the organization's PMO playbooks and governance updates</li>
+          <li>Conduct post-project analytics reviews for completed hyperscale programs — comparing planned vs. actual schedule performance, cost performance, milestone achievement, and quality outcomes against the original baseline, and producing a structured post-project analytics summary for review by the Portfolio Manager and Governance Manager</li>
+          <li>Identify and report on PMO process improvement opportunities through data analysis — using portfolio performance trends, compliance metrics, and lessons learned patterns to pinpoint systemic delivery weaknesses, inefficiency hotspots, and recurring error patterns that could be addressed through governance updates, training improvements, or tool enhancements</li>
+          <li>Track and report on the organization's continuous improvement initiative outcomes — monitoring the implementation status and measurable impact of PMO process improvement actions, and providing regular progress updates to the VP of Program Management and Governance Manager</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">PMO Tools Administration &amp; Data Integrity</div>
+        <ul class="resp-list">
+          <li>Administer the organization's PMO data and reporting tool environment — maintaining Power BI workspaces, report libraries, data source connections, and user access configurations, and ensuring all PMO reporting tools are correctly configured, regularly updated, and functioning reliably for all PMO users</li>
+          <li>Develop and maintain the organization's PMO data dictionary — documenting definitions, calculation methodologies, data sources, and update frequencies for all KPIs, metrics, and data fields used across the organization's PMO dashboards and performance reports, ensuring consistent interpretation of PMO data across all users</li>
+          <li>Perform regular data quality audits on the organization's PMO data repository — identifying duplicate records, missing data fields, calculation errors, and stale data entries, and coordinating with Program Managers and project controls teams to resolve data quality issues before they affect the accuracy of PMO reporting outputs</li>
+          <li>Support the evaluation and implementation of new PMO tools, analytics platforms, and reporting automation solutions — participating in tool assessment processes, conducting pilot testing, developing user guidance materials, and supporting rollout to the PMO team under the direction of the Portfolio Manager and Governance Manager</li>
+          <li>Provide day-to-day user support to Program Managers, Project Coordinators, and project controls team members on the organization's PMO data submission processes, reporting templates, and Power BI dashboard navigation — helping users understand how to interpret PMO data and reports accurately and consistently</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div>
+      <div class="section-label">Qualifications &amp; Requirements</div>
+      <ul class="qual-list">
+        <li>Must be authorized to work in the United States without current or future visa sponsorship; The organization participates in E-Verify</li>
+        <li>Bachelor's degree in Business Administration, Information Systems, or Data Analytics required; Project Management or Computer Science accepted with directly relevant PMO or data analysis experience; Master's degree in Business Administration, Data Analytics, or Project Management preferred</li>
+        <li>3+ years of progressive experience in a PMO analyst, project controls analyst, data analyst, or reporting analyst role — with demonstrated proficiency in portfolio performance data collection, KPI reporting, and dashboard development in a construction or infrastructure environment</li>
+        <li>Experience supporting hyperscale data center delivery, telecom infrastructure programs, or mission-critical construction projects in the United States is strongly preferred</li>
+        <li>CAPM or PMP certification preferred; Microsoft Power BI Data Analyst Associate certification or equivalent data visualization credential is a strong plus</li>
+        <li>Advanced proficiency in Microsoft Power BI — including data model development, DAX measure creation, interactive report and dashboard design, automated data refresh configuration, and workspace administration</li>
+        <li>Advanced proficiency in Microsoft Excel — including pivot tables, advanced formulas, data validation, chart development, and structured data management for portfolio performance reporting</li>
+        <li>Working knowledge of project controls concepts — including schedule performance index (SPI), cost performance index (CPI), earned value management (EVM), milestone tracking, risk register management, and portfolio-level financial reporting — sufficient to validate, interpret, and accurately report on construction program performance data</li>
+        <li>Solid understanding of PMO governance frameworks, project lifecycle phases, and project management reporting standards applicable to construction and infrastructure delivery programs</li>
+        <li>Strong analytical and data interpretation skills — demonstrated ability to identify meaningful performance trends, conduct root cause analysis on data anomalies, and translate complex portfolio data sets into clear, actionable insights for non-technical executive audiences</li>
+        <li>Excellent written communication skills — demonstrated ability to produce clear, concise, and professionally formatted KPI reports, executive dashboards, trend analysis summaries, and portfolio performance briefings</li>
+        <li>Strong organizational skills with demonstrated ability to manage multiple concurrent reporting deliverables, maintain weekly data collection schedules, and meet all reporting deadlines consistently without prompting</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="section-label">Core Skills</div>
+      <div class="skills-wrap">
+        <span class="skill-pill">Microsoft Power BI</span>
+        <span class="skill-pill">Portfolio KPI Reporting</span>
+        <span class="skill-pill">Data Collection &amp; Consolidation</span>
+        <span class="skill-pill">Dashboard Design &amp; Development</span>
+        <span class="skill-pill">Performance Trend Analysis</span>
+        <span class="skill-pill">Microsoft Excel (Advanced)</span>
+        <span class="skill-pill">EVM Data Interpretation</span>
+        <span class="skill-pill">Milestone Tracking &amp; Reporting</span>
+        <span class="skill-pill">PMO Data Repository Management</span>
+        <span class="skill-pill">Root Cause Analysis</span>
+        <span class="skill-pill">Risk Dashboard Reporting</span>
+        <span class="skill-pill">Lessons Learned Analytics</span>
+        <span class="skill-pill">Post-Project Performance Review</span>
+        <span class="skill-pill">Data Quality Auditing</span>
+        <span class="skill-pill">PMO Tools Administration</span>
+        <span class="skill-pill">Executive Briefing Support</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="f-left">Hyperscale PMO &nbsp;·&nbsp; <strong>Job Description #14 of 18</strong></div>
+    <div class="f-right">April 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
